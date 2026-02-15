@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { clinic } from "@/config/clinic";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
@@ -32,20 +31,10 @@ export default function ContactForm() {
         form.reset();
         return;
       }
+      setStatus("error");
     } catch {
-      // API endpoint ještě není nakonfigurován – fallback na mailto
+      setStatus("error");
     }
-
-    // Fallback: mailto
-    const subject = encodeURIComponent(
-      `Objednávka z webu – ${name}`
-    );
-    const body = encodeURIComponent(
-      `Jméno: ${name}\nTelefon: ${phone}\nE-mail: ${email}\n\nZpráva:\n${message}`
-    );
-    window.location.href = `mailto:${clinic.emailBooking}?subject=${subject}&body=${body}`;
-    setStatus("sent");
-    form.reset();
   }
 
   return (

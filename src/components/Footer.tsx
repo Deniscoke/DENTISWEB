@@ -102,6 +102,9 @@ export default function Footer() {
             <Link href="/gdpr" className="hover:text-gray-300 transition-colors">
               Zásady ochrany údajů
             </Link>
+            <Link href="/admin" className="hover:text-gray-300 transition-colors">
+              Pro lékaře
+            </Link>
           </div>
         </div>
       </div>
